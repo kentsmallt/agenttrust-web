@@ -139,3 +139,31 @@ test("9. SHA-256 attestation hash is deterministic", async () => {
   assert.equal(h1, h2);
   assert.equal(h1.length, 64);
 });
+
+test("10. GitHub Pages .nojekyll exists so .well-known/ A2A and MCP endpoints are served without 404", () => {
+  assert.equal(fs.existsSync(path.join(ROOT, ".nojekyll")), true, ".nojekyll is required for GitHub Pages to serve .well-known/");
+});
+
+test("11. index.html includes responsive viewport meta, inline favicon, and valid local asset links", () => {
+  const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.match(html, /<meta\s+name="viewport"/i);
+  assert.match(html, /<link\s+rel="icon"/i);
+  assert.ok(fs.existsSync(path.join(ROOT, "styles.css")));
+  assert.ok(fs.existsSync(path.join(ROOT, "app.js")));
+});
+
+test("12. Runtime rejects null/empty networks and self-loop cycles", () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "agent-manifest.json"), "utf8"));
+  const network = JSON.parse(fs.readFileSync(path.join(ROOT, "agenttrust.network.json"), "utf8"));
+  const rt = new AgentTrustRuntime({ manifest, network });
+
+  const emptyRes = rt.validateNetwork(null);
+  assert.equal(emptyRes.valid, false);
+
+  const selfLoop = rt.validateNetwork({
+    metadata: { name: "loop" },
+    max_steps: 4,
+    tools: [{ name: "a", tools: ["a"] }]
+  });
+  assert.equal(selfLoop.valid, false);
+});
