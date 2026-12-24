@@ -1,0 +1,76 @@
+{
+  "spec_version": "wwaw-mvp-0.3",
+  "site": {
+    "name": "AgentTrust Web",
+    "url": "https://kentsmallt.github.io/agenttrust-web/",
+    "description": "Open Agentic Web Readiness, Security & Trust Boundary Inspector and Spec Generator running 100% in the browser.",
+    "license": "MIT",
+    "repository": "https://github.com/kentsmallt/agenttrust-web"
+  },
+  "networks": [
+    {
+      "name": "agenttrust",
+      "front_man": "front_concierge",
+      "hocon": "agenttrust.network.json",
+      "description": "4-agent browser network that audits WWAW MVP 0.3 conformance, AI discoverability, MCP tool security, and generates copy-pasteable open-agentic spec fixes."
+    }
+  ],
+  "llm_router": {
+    "default_mode": "deterministic_local",
+    "supports_byok": true,
+    "compatible_protocols": [
+      "openai-chat-completions"
+    ],
+    "suggested_models": [
+      "gpt-4o-mini",
+      "openai/gpt-4o-mini",
+      "llama-3.3-70b-versatile",
+      "qwen2.5:7b"
+    ],
+    "credential_policy": "browser_memory_only_never_shared_with_peers"
+  },
+  "peer_policy": {
+    "default_action": "prompt_user",
+    "allowed_origins": [
+      "https://kentsmallt.github.io",
+      "https://worldwideagenticweb.org",
+      "https://montbaga.github.io",
+      "https://sainath998.github.io",
+      "https://shutdown-clerk.pages.dev"
+    ],
+    "allow_wildcard": false,
+    "sly_data_default": "deny",
+    "max_composition_depth": 2,
+    "max_steps": 12
+  },
+  "site_actions": [
+    {
+      "name": "inspect_site",
+      "effect": "read",
+      "description": "Audit an Open Agentic Web site or pasted bundle across 4 trust pillars."
+    },
+    {
+      "name": "scan_mcp_security",
+      "effect": "read",
+      "description": "Run static MCP tool-poisoning, rug-pull, and sly_data exfiltration checks."
+    },
+    {
+      "name": "generate_remediation_bundle",
+      "effect": "read",
+      "description": "Generate conforming agent-manifest.json, .network.json, agent-card.json, llms.txt, and robots.txt."
+    },
+    {
+      "name": "load_peer_network",
+      "effect": "write",
+      "requires_confirmation": true,
+      "description": "Fetch and validate an external peer .network.json with explicit user consent."
+    }
+  ],
+  "discovery": {
+    "a2a_agent_card": ".well-known/agent-card.json",
+    "mcp_manifest": ".well-known/mcp.json",
+    "llms_txt": "llms.txt",
+    "openapi": "openapi.json",
+    "links": "links.json"
+  }
+}

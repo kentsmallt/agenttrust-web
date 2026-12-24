@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "2025-11-25",
+  "name": "agenttrust-web-browser-mcp",
+  "version": "1.0.0",
+  "transport": "webmcp-browser-bridge",
+  "description": "Read-only browser-local WebMCP tools exposed by AgentTrust Web.",
+  "tools": [
+    {
+      "name": "inspect_site",
+      "description": "Score an agentic website or manifest across WWAW conformance, AI discoverability, MCP security, and provenance.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "target"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "scan_mcp_security",
+      "description": "Run static security rules for tool poisoning, rug-pull risks, wildcard peer policies, and sly_data leaks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "payload": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "payload"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "generate_remediation_bundle",
+      "description": "Generate ready-to-deploy WWAW MVP 0.3 + A2A + llms.txt + robots.txt files for a domain.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string"
+          },
+          "siteName": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    }
+  ]
+}

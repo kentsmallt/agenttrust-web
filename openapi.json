@@ -1,0 +1,64 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AgentTrust Web — Open Agentic Web Inspector & Bridge Schema",
+    "version": "1.0.0",
+    "description": "Machine-readable contract for AgentTrust Web's browser-local site actions, WebMCP tools, and cross-origin postMessage read bridge.",
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://kentsmallt.github.io/agenttrust-web",
+      "description": "GitHub Pages static HTTPS origin"
+    }
+  ],
+  "paths": {
+    "/agent-manifest.json": {
+      "get": {
+        "operationId": "getAgentManifest",
+        "summary": "Retrieve WWAW MVP Profile 0.3 site manifest",
+        "responses": {
+          "200": {
+            "description": "Conforming agent-manifest.json"
+          }
+        }
+      }
+    },
+    "/agenttrust.network.json": {
+      "get": {
+        "operationId": "getAgentNetwork",
+        "summary": "Retrieve portable 4-agent Neuro SAN JSON network definition",
+        "responses": {
+          "200": {
+            "description": "Conforming .network.json"
+          }
+        }
+      }
+    },
+    "/.well-known/agent-card.json": {
+      "get": {
+        "operationId": "getA2AAgentCard",
+        "summary": "Retrieve A2A v0.3 Agent Card",
+        "responses": {
+          "200": {
+            "description": "A2A Agent Card JSON"
+          }
+        }
+      }
+    },
+    "/.well-known/mcp.json": {
+      "get": {
+        "operationId": "getMcpManifest",
+        "summary": "Retrieve WebMCP tool manifest",
+        "responses": {
+          "200": {
+            "description": "WebMCP tool manifest JSON"
+          }
+        }
+      }
+    }
+  }
+}

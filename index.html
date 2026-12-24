@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentTrust Web — Open Agentic Web Readiness, Security & Trust Inspector</title>
+  <meta name="description" content="Browser-native Open Agentic Web Readiness, Security & Trust Boundary Inspector and Spec Generator conforming to Cognizant WWAW MVP Profile 0.3." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="alternate" type="application/json" title="WWAW Agent Manifest" href="agent-manifest.json" />
+  <link rel="alternate" type="application/json" title="A2A Agent Card" href=".well-known/agent-card.json" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="llms.txt" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "AgentTrust Web",
+    "url": "https://kentsmallt.github.io/agenttrust-web/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web Browser",
+    "license": "https://opensource.org/licenses/MIT",
+    "description": "Browser-native Open Agentic Web Readiness, Security & Trust Boundary Inspector and Spec Generator conforming to Cognizant WWAW MVP Profile 0.3.",
+    "softwareVersion": "1.0.0",
+    "codeRepository": "https://github.com/kentsmallt/agenttrust-web"
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark">AT</div>
+      <div>
+        <h1>AgentTrust Web <span class="badge-wwaw">WWAW MVP 0.3</span></h1>
+        <p class="subtitle">Browser-Native Open Agentic Web Readiness, Security &amp; Trust Boundary Inspector</p>
+      </div>
+    </div>
+    <nav class="spec-links" aria-label="Machine-readable open agentic web endpoints">
+      <a href="agent-manifest.json" target="_blank">agent-manifest.json</a>
+      <a href="agenttrust.network.json" target="_blank">.network.json</a>
+      <a href=".well-known/agent-card.json" target="_blank">agent-card.json</a>
+      <a href=".well-known/mcp.json" target="_blank">mcp.json</a>
+      <a href="llms.txt" target="_blank">llms.txt</a>
+      <a href="openapi.json" target="_blank">openapi.json</a>
+      <a href="robots.txt" target="_blank">robots.txt</a>
+      <a class="gh-link" href="https://github.com/kentsmallt/agenttrust-web" target="_blank" rel="noopener">GitHub (MIT)</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="inspector" role="tab" aria-selected="true">1. Readiness &amp; Trust Inspector</button>
+      <button class="tab" data-tab="network" role="tab" aria-selected="false">2. Live 4-Agent Browser Network</button>
+      <button class="tab" data-tab="generator" role="tab" aria-selected="false">3. Spec Fix Generator</button>
+      <button class="tab" data-tab="peer" role="tab" aria-selected="false">4. Peer Loader &amp; BYOK Router</button>
+    </div>
+
+    <!-- TAB 1: INSPECTOR -->
+    <section id="tab-inspector" class="panel active">
+      <div class="grid-top">
+        <div class="card">
+          <h2>Inspect Any Agentic Site or Preset</h2>
+          <p class="muted">Probe a live CORS-enabled URL, test a built-in preset, or paste raw <code>agent-manifest.json</code> / <code>.network.json</code> / MCP JSON.</p>
+          <div class="preset-row" id="preset-buttons">
+            <button class="preset-btn active" data-preset="self-agenttrust">AgentTrust Web (Self)</button>
+            <button class="preset-btn" data-preset="peer-wwaw">WorldWideAgenticWeb.org</button>
+            <button class="preset-btn danger" data-preset="vulnerable-mcp">ShadyAgent (Vulnerable MCP)</button>
+            <button class="preset-btn warn" data-preset="legacy-saas">Legacy SaaS (Un-Agentified)</button>
+          </div>
+          <div class="input-row">
+            <input id="live-url-input" type="url" placeholder="https://example.com (live CORS probe for agent-manifest.json, llms.txt, agent-card.json)" />
+            <button id="btn-probe-url" class="btn-primary">Probe Live URL</button>
+          </div>
+          <details class="paste-box">
+            <summary>Or paste raw JSON manifest / MCP schema to scan locally</summary>
+            <textarea id="raw-json-input" rows="5" placeholder='{"metadata":{"name":"my_agent"},"tools":[...]}'></textarea>
+            <button id="btn-scan-raw" class="btn-secondary">Audit Pasted JSON</button>
+          </details>
+          <div id="probe-status" class="status-line"></div>
+        </div>
+
+        <div class="card score-card">
+          <div class="score-header">
+            <div>
+              <div class="eyebrow">OVERALL TRUST &amp; READINESS</div>
+              <h2 id="audit-target-label">AgentTrust Web (Self-Audit)</h2>
+              <div id="audit-hash" class="hash-pill">SHA-256: computing…</div>
+            </div>
+            <div class="score-ring" id="score-ring">
+              <span id="score-value">100</span>
+              <small id="score-grade">A+</small>
+            </div>
+          </div>
+          <div class="pillars" id="pillars-grid"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head-row">
+          <h2>Itemized Verification Findings</h2>
+          <span id="findings-summary" class="muted"></span>
+        </div>
+        <div id="checks-list" class="checks-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LIVE 4-AGENT BROWSER NETWORK -->
+    <section id="tab-network" class="panel">
+      <div class="grid-two">
+        <div class="card">
+          <h2>Live Browser Agent Network (<code>agenttrust.network.json</code>)</h2>
+          <p class="muted">Runs 100% in your browser via <code>runtime/agent-runtime.js</code>. Zero server cost; optional BYOK LLM override in Tab 4.</p>
+          <div class="chip-row">
+            <button class="chip" data-q="Audit AgentTrust Web itself and explain the 4 trust pillar scores.">Audit Self (100/100)</button>
+            <button class="chip" data-q="Inspect the Vulnerable MCP Storefront preset and list every critical security defect.">Scan Vulnerable MCP</button>
+            <button class="chip" data-q="Generate a conforming agent-manifest.json and llms.txt for https://acme-docs.example">Generate Spec Fixes</button>
+            <button class="chip" data-q="Check whether a peer network can access my BYOK API key or sly_data.">Verify sly_data Isolation</button>
+          </div>
+          <div id="chat-log" class="chat-log"></div>
+          <form id="chat-form" class="input-row">
+            <input id="chat-input" type="text" placeholder="Ask front_concierge to audit a preset, scan MCP security, or generate fixes..." required />
+            <button type="submit" class="btn-primary">Run Agent</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Execution Trace &amp; Trust Boundaries</h2>
+          <div class="trust-pills">
+            <span class="pill ok">Runtime: Browser ES Module</span>
+            <span class="pill ok">sly_data: Deny-by-Default</span>
+            <span class="pill ok" id="byok-status-pill">Inference: Deterministic Local</span>
+          </div>
+          <div id="trace-panel" class="trace-panel">
+            <p class="muted">Run a query to inspect live agent delegation (<code>front_concierge</code> → specialist → registered <code>site_action</code>) and step budget enforcement.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SPEC FIX GENERATOR -->
+    <section id="tab-generator" class="panel">
+      <div class="card">
+        <h2>One-Click Open Agentic Web Spec Generator</h2>
+        <p class="muted">Generate hardened, WWAW MVP 0.3 + A2A + llms.txt + robots.txt files for any website and deploy them to static hosting (GitHub Pages, Cloudflare Pages, Vercel).</p>
+        <div class="gen-form">
+          <input id="gen-domain" type="text" value="https://acme-ai.example" placeholder="https://your-site.com" />
+          <input id="gen-name" type="text" value="Acme AI Docs" placeholder="Site Name" />
+          <input id="gen-purpose" type="text" value="Interactive documentation and API helper agent network." placeholder="Short purpose" />
+          <button id="btn-generate" class="btn-primary">Generate All 5 Files</button>
+        </div>
+        <div class="file-tabs" id="gen-file-tabs"></div>
+        <div class="code-box">
+          <div class="code-toolbar">
+            <span id="gen-active-filename">agent-manifest.json</span>
+            <div>
+              <button id="btn-copy-file" class="btn-secondary">Copy</button>
+              <button id="btn-download-file" class="btn-secondary">Download</button>
+            </div>
+          </div>
+          <pre id="gen-code-output"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PEER LOADER & BYOK ROUTER -->
+    <section id="tab-peer" class="panel">
+      <div class="grid-two">
+        <div class="card">
+          <h2>Peer-to-Peer Agent Network Loader</h2>
+          <p class="muted">Conforms to WWAW MVP 0.3 Section 3.2: peer networks run locally in your browser, require explicit consent, never receive your BYOK API key, and are isolated from <code>sly_data</code>.</p>
+          <div class="input-row">
+            <input id="peer-url-input" type="url" value="https://worldwideagenticweb.org/wp-content/plugins/wwaw-agent-widget/assets/worldwide_agentic_web_widget/v1.0.9/worldwide_agentic_web_widget.network.json" />
+          </div>
+          <label class="consent-check">
+            <input id="peer-consent-checkbox" type="checkbox" />
+            <span>I explicitly approve loading this external peer <code>.network.json</code> into my browser runtime (BYOK key &amp; <code>sly_data</code> remain isolated).</span>
+          </label>
+          <button id="btn-load-peer" class="btn-primary">Validate &amp; Load Peer Network</button>
+          <div id="peer-result" class="trace-panel" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="card">
+          <h2>Pluggable Inference (BYOK LLM Router)</h2>
+          <p class="muted">Site host pays $0 for inference. Optionally configure your own OpenAI-compatible endpoint &amp; key (kept strictly in browser RAM; never stored on disk or sent to peers).</p>
+          <div class="stack-form">
+            <label>Endpoint URL
+              <input id="byok-endpoint" type="url" value="https://api.openai.com/v1/chat/completions" />
+            </label>
+            <label>Model Name
+              <input id="byok-model" type="text" value="gpt-4o-mini" />
+            </label>
+            <label>API Key (RAM only)
+              <input id="byok-key" type="password" placeholder="sk-... (optional; leave blank for deterministic local mode)" />
+            </label>
+            <div class="input-row">
+              <button id="btn-save-byok" class="btn-primary">Apply BYOK Config</button>
+              <button id="btn-clear-byok" class="btn-secondary">Reset to Local Mode</button>
+            </div>
+            <div id="byok-feedback" class="status-line"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>AgentTrust Web v1.0.0 · MIT License · Built for Cognizant Open Agentic Web Challenge (WWAW MVP Profile 0.3)</span>
+    <span>Zero server-side LLM calls · Runs 100% in your browser</span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

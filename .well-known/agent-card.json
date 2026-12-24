@@ -1,0 +1,61 @@
+{
+  "protocolVersion": "0.3.0",
+  "name": "AgentTrust Web",
+  "description": "Browser-native Open Agentic Web Readiness, Security & Trust Boundary Inspector and Spec Generator.",
+  "url": "https://kentsmallt.github.io/agenttrust-web/",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "AgentTrust Open Source",
+    "url": "https://github.com/kentsmallt/agenttrust-web"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": true,
+    "browserExecution": true,
+    "byokInference": true
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/markdown"
+  ],
+  "skills": [
+    {
+      "id": "wwaw-readiness-audit",
+      "name": "Open Agentic Web Readiness Audit",
+      "description": "Checks WWAW MVP 0.3 artifacts, A2A Agent Card, llms.txt, OpenAPI, robots.txt AI rules, and JSON-LD.",
+      "tags": [
+        "wwaw",
+        "a2a",
+        "llms-txt",
+        "geo",
+        "audit"
+      ]
+    },
+    {
+      "id": "mcp-security-scan",
+      "name": "MCP & Agent Network Security Scanner",
+      "description": "Detects prompt injection, tool poisoning, rug-pull mutability, sly_data leaks, and wildcard peer policies.",
+      "tags": [
+        "mcp",
+        "security",
+        "trust-boundary",
+        "attestation"
+      ]
+    },
+    {
+      "id": "spec-remediation-generator",
+      "name": "Open Agentic Spec Fix Generator",
+      "description": "Generates hardened, copy-pasteable agent-manifest.json, .network.json, agent-card.json, llms.txt, and robots.txt.",
+      "tags": [
+        "generator",
+        "remediation",
+        "open-agentic-web"
+      ]
+    }
+  ]
+}

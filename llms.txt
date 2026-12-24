@@ -1,0 +1,25 @@
+# AgentTrust Web
+
+> Browser-native Open Agentic Web Readiness, Security & Trust Boundary Inspector and Spec Generator conforming to Cognizant WWAW MVP Profile 0.3.
+
+AgentTrust Web runs a 4-agent Neuro SAN JSON network entirely in the visitor's browser with zero server-side LLM cost, optional BYOK inference, strict sly_data isolation, and explicit user consent before loading any peer agent network.
+
+## Core Machine-Readable Endpoints
+
+- [Agent Site Manifest](https://kentsmallt.github.io/agenttrust-web/agent-manifest.json): WWAW MVP Profile 0.3 site manifest declaring networks, peer policy, and site actions.
+- [Agent Network Definition](https://kentsmallt.github.io/agenttrust-web/agenttrust.network.json): Portable data-only 4-agent Neuro SAN JSON graph.
+- [Peer Network Link Map](https://kentsmallt.github.io/agenttrust-web/links.json): Default named peer-network bindings.
+- [A2A Agent Card](https://kentsmallt.github.io/agenttrust-web/.well-known/agent-card.json): Agent-to-Agent Protocol v0.3 discovery card.
+- [WebMCP Tool Manifest](https://kentsmallt.github.io/agenttrust-web/.well-known/mcp.json): Read-only browser tool definitions.
+- [OpenAPI 3.1 Schema](https://kentsmallt.github.io/agenttrust-web/openapi.json): Machine-readable API and payload schema reference.
+
+## Capabilities
+
+- Audit any URL (CORS-enabled) or pasted manifest across 4 pillars: WWAW 0.3 Conformance, AI Discoverability, MCP & Trust Boundary Security, and SHA-256 Provenance Attestation.
+- Detect tool poisoning, hidden prompt injection, wildcard peer policies, sly_data leaks, and mutable rug-pull schemas.
+- Generate tailored, copy-pasteable agent-manifest.json, .network.json, .well-known/agent-card.json, llms.txt, and robots.txt files.
+- Load and validate external peer .network.json sites in-browser behind an explicit user consent gate without ever exposing BYOK keys.
+
+## Source & License
+
+- GitHub Repository (MIT): https://github.com/kentsmallt/agenttrust-web
